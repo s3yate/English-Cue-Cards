@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3ed">
+  <title>2130F English — Term Cue Cards</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202a36;
+      --muted: #65717d;
+      --paper: #f6f3ed;
+      --card: #fffefa;
+      --line: #e3e0d8;
+      --green: #286451;
+      --green-dark: #1f4d3e;
+      --green-soft: #e7f0e9;
+      --orange: #e49b5d;
+      --shadow: 0 22px 55px rgba(39, 53, 47, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 90% 0%, rgba(222, 235, 222, .62), transparent 34rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    .shell { width: min(1060px, calc(100% - 40px)); margin: 0 auto; padding: 34px 0 42px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 44px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 14px; font-weight: 750; letter-spacing: .015em; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; background: var(--green); color: white; font-size: 17px; }
+    .course-tag { color: var(--muted); font-size: 13px; }
+    .hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 24px; margin-bottom: 28px; }
+    .eyebrow { margin: 0 0 12px; color: var(--green); text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+    h1 { max-width: 650px; margin: 0; font-family: Georgia, "Times New Roman", serif; font-weight: 500; font-size: clamp(38px, 6vw, 62px); line-height: .99; letter-spacing: -.04em; }
+    .intro { max-width: 600px; margin: 15px 0 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .count-badge { display: flex; align-items: center; gap: 9px; margin-bottom: 5px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.62); color: var(--muted); white-space: nowrap; font-size: 13px; }
+    .count-badge strong { color: var(--ink); font-size: 16px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 27px 0 19px; }
+    .filter-wrap { position: relative; flex: 1 1 230px; }
+    .filter-wrap::after { content: "⌄"; position: absolute; right: 15px; top: 50%; transform: translateY(-58%); color: var(--muted); pointer-events: none; }
+    select, .search { width: 100%; height: 46px; border: 1px solid var(--line); border-radius: 13px; outline: none; background: rgba(255,255,255,.76); color: var(--ink); }
+    select { appearance: none; padding: 0 40px 0 14px; cursor: pointer; }
+    .search { padding: 0 14px; }
+    select:focus, .search:focus { border-color: #83a99a; box-shadow: 0 0 0 3px rgba(40,100,81,.11); }
+    .tool-button, .nav-button, .answer-button, .master-button { height: 46px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.76); cursor: pointer; transition: transform .16s, background .16s, border-color .16s; }
+    .tool-button { padding: 0 15px; color: var(--ink); font-size: 13px; font-weight: 700; }
+    .tool-button:hover, .nav-button:hover, .answer-button:hover, .master-button:hover { transform: translateY(-1px); border-color: #b9c9bf; }
+    .study-area { display: grid; grid-template-columns: minmax(0, 1fr) 238px; gap: 24px; align-items: stretch; }
+    .deck { min-width: 0; }
+    .progress-row { display: flex; justify-content: space-between; margin: 0 3px 10px; color: var(--muted); font-size: 12px; }
+    .progress-track { height: 5px; margin-bottom: 15px; overflow: hidden; border-radius: 99px; background: #e8e5de; }
+    .progress-fill { width: 0%; height: 100%; border-radius: inherit; background: var(--green); transition: width .25s ease; }
+    .card-stage { perspective: 1200px; }
+    .study-card { position: relative; display: block; width: 100%; min-height: 354px; padding: 37px 42px; overflow: hidden; text-align: left; border: 1px solid rgba(218, 220, 210, .88); border-radius: 24px; background: var(--card); box-shadow: var(--shadow); cursor: pointer; transition: box-shadow .2s; }
+    .study-card:hover { box-shadow: 0 26px 60px rgba(39, 53, 47, .16); }
+    .study-card::after { content: ""; position: absolute; width: 220px; height: 220px; right: -100px; bottom: -124px; border-radius: 50%; background: #f1f4e9; }
+    .card-face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 37px 42px; }
+    .card-back { display: none; }
+    .study-card.flipped .card-front { display: none; }
+    .study-card.flipped .card-back { display: flex; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; gap: 15px; color: var(--muted); font-size: 12px; }
+    .category-pill { padding: 7px 10px; border-radius: 100px; background: var(--green-soft); color: var(--green-dark); font-size: 11px; font-weight: 750; }
+    .flip-hint { display: flex; align-items: center; gap: 7px; }
+    .term-title { max-width: 680px; margin: 26px 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(28px, 4vw, 43px); font-weight: 500; line-height: 1.12; letter-spacing: -.025em; }
+    .term-definition { max-width: 680px; margin: 24px 0; font-size: clamp(18px, 2.3vw, 23px); line-height: 1.55; }
+    .example { max-width: 680px; padding: 13px 15px; border-left: 3px solid var(--orange); border-radius: 0 10px 10px 0; background: #fbf4eb; color: #5d5147; font-size: 14px; line-height: 1.55; }
+    .empty-state { display: none; min-height: 354px; padding: 70px 35px; text-align: center; border: 1px dashed #cfcfc5; border-radius: 24px; color: var(--muted); background: rgba(255,255,255,.5); }
+    .controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 17px; }
+    .nav-group { display: flex; gap: 9px; }
+    .nav-button { min-width: 103px; padding: 0 15px; font-weight: 700; font-size: 13px; }
+    .answer-button { padding: 0 21px; border-color: var(--green); background: var(--green); color: white; font-weight: 750; }
+    .answer-button:hover { border-color: var(--green-dark); background: var(--green-dark); }
+    .master-button { padding: 0 15px; color: var(--green-dark); font-weight: 700; font-size: 13px; }
+    .master-button.done { border-color: #b8d1c1; background: var(--green-soft); }
+    .side-panel { display: flex; flex-direction: column; gap: 15px; }
+    .side-card { padding: 20px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.66); }
+    .side-card h2 { margin: 0 0 12px; font-size: 14px; }
+    .side-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .stat { display: flex; align-items: baseline; gap: 8px; margin-top: 15px; }
+    .stat strong { font-family: Georgia, "Times New Roman", serif; font-size: 34px; font-weight: 500; }
+    .stat span { color: var(--muted); font-size: 12px; }
+    .key { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 5px; border: 1px solid #d9d9d0; border-radius: 6px; background: white; color: #58625d; font-size: 11px; font-weight: 700; }
+    .keyboard-list { display: grid; gap: 9px; margin-top: 13px; }
+    .keyboard-list div { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; }
+    .source-note { margin: 24px 2px 0; color: #778079; font-size: 11px; line-height: 1.6; }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 600px); padding-top: 20px; }
+      header { margin-bottom: 35px; }
+      .hero { grid-template-columns: 1fr; align-items: start; gap: 17px; }
+      .count-badge { width: fit-content; }
+      .study-area { grid-template-columns: 1fr; }
+      .side-panel { display: grid; grid-template-columns: 1fr 1fr; }
+      .side-card { padding: 16px; }
+      .study-card { min-height: 330px; padding: 28px 24px; }
+      .card-face { padding: 28px 24px; }
+      .controls { flex-wrap: wrap; }
+    }
+    @media (max-width: 480px) {
+      .course-tag { display: none; }
+      .toolbar { display: grid; grid-template-columns: 1fr 1fr; }
+      .filter-wrap, .search { grid-column: span 2; }
+      .tool-button { width: 100%; }
+      .side-panel { grid-template-columns: 1fr; }
+      .nav-button { min-width: 0; padding: 0 11px; }
+      .master-button { padding: 0 11px; }
+      .study-card { min-height: 355px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">Aa</span><span>Study desk</span></div>
+      <div class="course-tag">WRITING 2130F &nbsp;·&nbsp; ENGLISH</div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Your course, in cards</p>
+        <h1 id="page-title">English term<br>cue cards.</h1>
+        <p class="intro">A quick, focused review of rhetoric, grammar, paragraph structure, research, and visual communication. Think of the answer, then flip the card to check.</p>
+      </div>
+      <div class="count-badge"><strong id="total-count">0</strong><span>cards in this deck</span></div>
+    </section>
+
+    <section class="toolbar" aria-label="Card filters and actions">
+      <label class="filter-wrap"><span class="sr-only" hidden>Filter by topic</span>
+        <select id="category-filter" aria-label="Filter by topic"><option value="all">All topics</option></select>
+      </label>
+      <input id="search" class="search" type="search" placeholder="Find a term…" aria-label="Find a term">
+      <button class="tool-button" id="shuffle" type="button">⤨ &nbsp;Shuffle</button>
+      <button class="tool-button" id="reset" type="button">↺ &nbsp;Reset progress</button>
+    </section>
+
+    <section class="study-area" aria-label="Study cards">
+      <div class="deck">
+        <div class="progress-row"><span id="position-label">Card 1 of 1</span><span id="mastered-label">0 mastered</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Deck progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="card-stage">
+          <button class="study-card" id="study-card" type="button" aria-label="Flip card to reveal definition">
+            <span class="card-face card-front">
+              <span class="card-meta"><span class="category-pill" id="front-category">Rhetoric</span><span class="flip-hint">Click to flip <span aria-hidden="true">↻</span></span></span>
+              <span class="term-title" id="front-term"></span>
+              <span class="card-meta"><span>Try to explain it from memory</span><span>QUESTION</span></span>
+            </span>
+            <span class="card-face card-back">
+              <span class="card-meta"><span class="category-pill" id="back-category">Rhetoric</span><span>ANSWER</span></span>
+              <span class="term-definition" id="back-definition"></span>
+              <span class="example" id="back-example" hidden></span>
+            </span>
+          </button>
+          <div class="empty-state" id="empty-state">No cards match that search. Try another term or topic.</div>
+        </div>
+        <div class="controls">
+          <div class="nav-group"><button class="nav-button" id="previous" type="button">← &nbsp;Previous</button><button class="nav-button" id="next" type="button">Next &nbsp;→</button></div>
+          <button class="master-button" id="mastered" type="button">○ &nbsp;Mark as known</button>
+          <button class="answer-button" id="show-answer" type="button">Show answer</button>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <section class="side-card">
+          <h2>Your progress</h2>
+          <p>Mark cards you know. Your progress stays saved in this browser.</p>
+          <div class="stat"><strong id="mastered-count">0</strong><span>of <span id="side-total">0</span> known</span></div>
+        </section>
+        <section class="side-card">
+          <h2>Quick keys</h2>
+          <p>Keep your hands on the keyboard while you review.</p>
+          <div class="keyboard-list">
+            <div><span>Flip card</span><span class="key">Space</span></div>
+            <div><span>Previous / next</span><span><span class="key">←</span> <span class="key">→</span></span></div>
+            <div><span>Shuffle deck</span><span class="key">S</span></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <p class="source-note">Built from the Writing 2130F course topics and concepts discussed in your past English chats. Definitions are written as quick study prompts; check your assigned readings and lecture materials for your instructor’s exact wording.</p>
+  </main>
+
+  <script>
+    const cards = [
+      {category:"Rhetoric & communication", term:"Rhetorical situation", definition:"The circumstances that shape a piece of communication: its purpose, audience, genre, context, and the situation that prompted it."},
+      {category:"Rhetoric & communication", term:"Audience", definition:"The people who will read, hear, or view a message. Consider what they know, need, and care about."},
+      {category:"Rhetoric & communication", term:"Purpose", definition:"The result a communicator wants, such as informing, persuading, explaining, or requesting."},
+      {category:"Rhetoric & communication", term:"Genre", definition:"A recognizable kind of communication, such as a proposal, article, presentation, or poster, with conventions suited to its use."},
+      {category:"Rhetoric & communication", term:"Audience adaptation", definition:"Adjusting content, language, detail, and tone to fit the audience."},
+      {category:"Rhetoric & communication", term:"Framing", definition:"Providing context that helps readers interpret and understand information."},
+      {category:"Rhetoric & communication", term:"Ethos, pathos, logos", definition:"Three rhetorical appeals: ethos builds credibility, pathos connects with emotion or values, and logos uses reasoning and evidence."},
+      {category:"Paragraphs & arguments", term:"Claim", definition:"The main point an argument asks its audience to accept."},
+      {category:"Paragraphs & arguments", term:"Evidence", definition:"Information that supports a claim, such as data, examples, or expert sources."},
+      {category:"Paragraphs & arguments", term:"Reasoning", definition:"The explanation of how evidence supports a claim."},
+      {category:"Paragraphs & arguments", term:"Thesis statement", definition:"A sentence or statement that presents the central argument or controlling idea of an essay."},
+      {category:"Paragraphs & arguments", term:"Unity", definition:"A quality of a paragraph in which every sentence supports its main idea."},
+      {category:"Paragraphs & arguments", term:"Coherence", definition:"The clear, logical connection and ordering of ideas that helps readers follow a piece of writing."},
+      {category:"Paragraphs & arguments", term:"List paragraph", definition:"A paragraph that introduces a unifying claim and develops it through a logically ordered list of points."},
+      {category:"Paragraphs & arguments", term:"Consistent subject", definition:"Keeping a clear subject across sentences to help a paragraph feel connected and easy to follow."},
+      {category:"Grammar & style", term:"Word class", definition:"A category of words based on their role, such as noun, verb, adjective, adverb, or preposition."},
+      {category:"Grammar & style", term:"Phrase", definition:"A group of related words that works as a unit but does not contain a complete subject–verb idea."},
+      {category:"Grammar & style", term:"Clause", definition:"A group of words containing a subject and a verb."},
+      {category:"Grammar & style", term:"Independent clause", definition:"A clause that expresses a complete thought and can stand alone as a sentence."},
+      {category:"Grammar & style", term:"Dependent clause", definition:"A clause with a subject and verb that does not express a complete thought by itself."},
+      {category:"Grammar & style", term:"Sentence fragment", definition:"An incomplete sentence, often a phrase or dependent clause presented as a full sentence."},
+      {category:"Grammar & style", term:"Run-on sentence", definition:"Two or more independent clauses joined incorrectly or without the punctuation they need."},
+      {category:"Grammar & style", term:"Comma splice", definition:"Two independent clauses joined only by a comma."},
+      {category:"Grammar & style", term:"Nominalization", definition:"Turning an action or quality into a noun, which can make a sentence less direct. Example: “decide” becomes “make a decision.”"},
+      {category:"Grammar & style", term:"Active voice", definition:"A sentence structure that foregrounds the person or thing doing the action.", example:"The team tested the design."},
+      {category:"Grammar & style", term:"Passive voice", definition:"A sentence structure that foregrounds the receiver of the action. It can be useful when the receiver matters more or the actor is unknown.", example:"The design was tested."},
+      {category:"Grammar & style", term:"Parallelism", definition:"Using the same grammatical pattern for ideas with equal importance."},
+      {category:"Grammar & style", term:"Misplaced modifier", definition:"A describing word or phrase placed too far from the word it describes, creating confusion."},
+      {category:"Grammar & style", term:"Dangling modifier", definition:"A describing phrase whose intended subject is missing or unclear."},
+      {category:"Grammar & style", term:"Emphasis", definition:"The prominence given to important information, often by placing it where readers are most likely to notice it."},
+      {category:"Grammar & style", term:"Flow", definition:"The smooth movement between sentences, supported by clear connections, readable structure, and familiar information leading into new information."},
+      {category:"Research & sources", term:"Primary source", definition:"Original or firsthand material, such as experimental results, an interview, or a document from the time being studied."},
+      {category:"Research & sources", term:"Secondary source", definition:"A source that analyzes, explains, or summarizes primary sources or other research."},
+      {category:"Research & sources", term:"Source evaluation", definition:"Checking whether a source is relevant, credible, accurate, and appropriate for your research question."},
+      {category:"Research & sources", term:"Source synthesis", definition:"Bringing sources into conversation to show how their ideas relate, support, or differ from one another."},
+      {category:"Research & sources", term:"Paraphrase", definition:"Restating a source’s idea in your own wording and sentence structure while still citing the source."},
+      {category:"Research & sources", term:"Quotation", definition:"The exact words from a source, used when that wording matters and marked and cited appropriately."},
+      {category:"Research & sources", term:"IEEE citation", definition:"A citation style that identifies sources in the text with bracketed numbers, such as [1], linked to numbered entries in the reference list."},
+      {category:"Research & sources", term:"Ethical source use", definition:"Clearly crediting borrowed ideas, words, data, and images so readers can identify their original sources."},
+      {category:"Visual & oral communication", term:"Oral presentation", definition:"A spoken communication designed around its audience, purpose, time limit, and main message."},
+      {category:"Visual & oral communication", term:"Visual rhetoric", definition:"The way visual choices—such as images, layout, colour, and emphasis—influence an audience’s understanding."},
+      {category:"Visual & oral communication", term:"Visual hierarchy", definition:"The use of size, placement, or emphasis to show viewers what to notice first, next, and last."},
+      {category:"Visual & oral communication", term:"Research poster", definition:"A concise visual presentation of a research question, approach, key findings, and conclusion."},
+      {category:"Visual & oral communication", term:"Document design", definition:"Choices about layout, headings, spacing, and typography that help readers navigate and understand a document."}
+    ];
+
+    const byId = new Map();
+    const known = new Set(JSON.parse(localStorage.getItem("writing2130-known") || "[]"));
+    let visible = [...cards];
+    let index = 0;
+    let flipped = false;
+    const cardEl = document.getElementById("study-card");
+    const categoryFilter = document.getElementById("category-filter");
+    const search = document.getElementById("search");
+
+    [...new Set(cards.map(card => card.category))].forEach(category => {
+      const option = document.createElement("option");
+      option.value = category;
+      option.textContent = category;
+      categoryFilter.append(option);
+    });
+    document.getElementById("total-count").textContent = cards.length;
+    document.getElementById("side-total").textContent = cards.length;
+
+    function current() { return visible[index]; }
+    function render() {
+      const card = current();
+      const empty = !card;
+      cardEl.style.display = empty ? "none" : "block";
+      document.getElementById("empty-state").style.display = empty ? "block" : "none";
+      ["previous", "next", "show-answer", "mastered"].forEach(id => document.getElementById(id).disabled = empty);
+      if (!empty) {
+        document.getElementById("front-term").textContent = card.term;
+        document.getElementById("front-category").textContent = card.category;
+        document.getElementById("back-category").textContent = card.category;
+        document.getElementById("back-definition").textContent = card.definition;
+        const example = document.getElementById("back-example");
+        example.hidden = !card.example;
+        example.textContent = card.example ? "Example: “" + card.example + "”" : "";
+        document.getElementById("position-label").textContent = `Card ${index + 1} of ${visible.length}`;
+        const isKnown = known.has(byId.get(card));
+        const knownButton = document.getElementById("mastered");
+        knownButton.classList.toggle("done", isKnown);
+        knownButton.innerHTML = isKnown ? "✓ &nbsp;Known" : "○ &nbsp;Mark as known";
+      } else {
+        document.getElementById("position-label").textContent = "No cards";
+      }
+      cardEl.classList.toggle("flipped", flipped);
+      document.getElementById("show-answer").textContent = flipped ? "Show question" : "Show answer";
+      document.getElementById("mastered-count").textContent = known.size;
+      document.getElementById("mastered-label").textContent = `${known.size} mastered`;
+      const progress = Math.round(known.size / cards.length * 100);
+      document.getElementById("progress-fill").style.width = progress + "%";
+      document.querySelector(".progress-track").setAttribute("aria-valuenow", progress);
+    }
+    cards.forEach((card, i) => byId.set(i, i));
+    function flip() { if (!current()) return; flipped = !flipped; render(); }
+    function move(step) { if (!visible.length) return; index = (index + step + visible.length) % visible.length; flipped = false; render(); }
+    function filterDeck() {
+      const category = categoryFilter.value;
+      const query = search.value.trim().toLowerCase();
+      visible = cards.filter(card => (category === "all" || card.category === category) && (!query || (card.term + " " + card.definition + " " + card.category).toLowerCase().includes(query)));
+      index = 0; flipped = false; render();
+    }
+
+    cardEl.addEventListener("click", flip);
+    document.getElementById("show-answer").addEventListener("click", flip);
+    document.getElementById("previous").addEventListener("click", () => move(-1));
+    document.getElementById("next").addEventListener("click", () => move(1));
+    categoryFilter.addEventListener("change", filterDeck);
+    search.addEventListener("input", filterDeck);
+    document.getElementById("shuffle").addEventListener("click", () => {
+      for (let i = visible.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [visible[i], visible[j]] = [visible[j], visible[i]]; }
+      index = 0; flipped = false; render();
+    });
+    document.getElementById("mastered").addEventListener("click", () => {
+      if (!current()) return;
+      const id = byId.get(cards.indexOf(current()));
+      known.has(id) ? known.delete(id) : known.add(id);
+      localStorage.setItem("writing2130-known", JSON.stringify([...known]));
+      render();
+    });
+    document.getElementById("reset").addEventListener("click", () => {
+      known.clear(); localStorage.removeItem("writing2130-known"); render();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.target.matches("input, select, textarea")) return;
+      if (event.code === "Space") { event.preventDefault(); flip(); }
+      else if (event.key === "ArrowRight") move(1);
+      else if (event.key === "ArrowLeft") move(-1);
+      else if (event.key.toLowerCase() === "s") document.getElementById("shuffle").click();
+    });
+    render();
+  </script>
+</body>
+</html>
